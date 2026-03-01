@@ -1,5 +1,7 @@
 #!/usr/bin/env zsh
 
+set -e
+
 cd "$(dirname "${BASH_SOURCE}")";
 
 git pull origin master;

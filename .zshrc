@@ -12,14 +12,11 @@ export LANG=en_US.utf-8
 
 plugins=(aws brew docker gcloud git helm kubectl pass pipenv)
 
-# Disable virtualenv left of prompt
-export VIRTUAL_ENV_DISABLE_PROMPT=0
-
-# skdman
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-
 # Add homebrew to path
 eval $(/opt/homebrew/bin/brew shellenv)
+
+# Disable virtualenv left of prompt
+export VIRTUAL_ENV_DISABLE_PROMPT=0
 
 # brew ZSH completion
 if type brew &>/dev/null; then
@@ -73,7 +70,7 @@ fi
 # export JAVA_HOME=`/usr/libexec/java_home`
 
 # Groovy
-export GROOVY_HOME=/usr/local/opt/groovy/libexec
+export GROOVY_HOME="$(brew --prefix groovy)/libexec"
 
 # autojump
 [ -f /opt/homebrew/etc/profile.d/autojump.sh ] && . /opt/homebrew/etc/profile.d/autojump.sh
@@ -107,11 +104,5 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && . "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
-source /Users/splieth/.docker/init-zsh.sh || true # Added by Docker Desktop
-
-
-# Load Angular CLI autocompletion.
-source <(ng completion script)
+export SDKMAN_INIT="$(brew --prefix sdkman-cli)/libexec/bin/sdkman-init.sh"
+[[ -s "$SDKMAN_INIT" ]] && source "$SDKMAN_INIT"
