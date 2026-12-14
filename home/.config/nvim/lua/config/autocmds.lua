@@ -1,0 +1,1 @@
+-- Loaded on the VeryLazy event. Defaults: https://lazyvim.org/configuration/general

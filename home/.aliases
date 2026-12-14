@@ -1,0 +1,22 @@
+#!/usr/bin/env zsh
+
+# Navigation
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+alias .....="cd ../../../.."
+
+# Modern replacements (eza, bat)
+# LS_COLORS (set by oh-my-zsh) would override eza's Catppuccin theme.yml
+alias ls="LS_COLORS= eza --group-directories-first --icons=auto"
+alias ll="ls -l --git"
+alias la="ll -a"
+alias lt="ls --tree --level=2"
+alias cat="bat --paging=never" # behaves like plain cat when piped
+
+# grep
+alias grep='grep --color=auto'
+
+# Neovim (LazyVim config in ~/.config/nvim)
+alias vim="nvim"
+alias vi="nvim"

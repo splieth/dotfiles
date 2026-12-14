@@ -1,0 +1,12 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# Colors come from the terminal theme (Catppuccin Mocha in iTerm2), so the
+# standard color names used by starship already match it.
+
+[directory]
+truncation_length = 4
+truncation_symbol = "…/"
+
+# Project only, without the account email (screen sharing)
+[gcloud]
+format = '[$symbol$project]($style) '

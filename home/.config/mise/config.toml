@@ -1,0 +1,7 @@
+# Global mise config. Global default tools come from Homebrew (node, openjdk,
+# python), mise only kicks in where a project pins a version.
+
+[settings]
+# Honour version files written for other managers (tfenv, nvm, sdkman).
+# Python is left to uv, which reads .python-version itself
+idiomatic_version_file_enable_tools = ["terraform", "node", "java"]

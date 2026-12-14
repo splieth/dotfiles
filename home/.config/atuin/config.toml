@@ -1,0 +1,10 @@
+# Shell history in SQLite, searched with Ctrl-R. All options:
+# https://docs.atuin.sh/configuration/config/
+# Sync between machines is off until you run `atuin register` / `atuin login`.
+
+# Homebrew takes care of updates
+update_check = false
+
+# Less screen real estate than the default fullscreen UI
+style = "compact"
+inline_height = 20
