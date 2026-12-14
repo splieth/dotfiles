@@ -1,0 +1,69 @@
+#!/usr/bin/env zsh
+
+# Create a new directory and enter it
+function mkd() {
+  if [ -z "$1" ]; then
+    echo "Usage: $0 <dir name>" >&2
+    return 1
+  fi
+
+  mkdir -p "$1" && cd "$1"
+}
+
+# Get only http status code from curl
+function status() {
+  if [ -z "${1}" ]; then
+    echo "You forgot the url dude..." >&2
+    return 1
+  fi
+  curl -s -o /dev/null -w "%{http_code}" ${1} | sed s/%//g
+}
+
+# Pick your processes with fzf and kill them (Tab selects several).
+#   fkill        sends TERM
+#   fkill 9      sends KILL
+function fkill() {
+  local sig="${1:-TERM}" pids
+  pids=$(ps -u "$USER" -o pid=,%cpu=,%mem=,command= |
+    fzf --multi --header="Tab: select several · Enter: kill -${sig}" \
+        --preview 'ps -o pid,ppid,lstart,etime,command -p {1}' \
+        --preview-window=down,4,wrap |
+    awk '{print $1}')
+  [[ -z "$pids" ]] && return 0
+  kill -"$sig" ${(f)pids} && echo "killed: ${(j: :)${(f)pids}}"
+}
+
+# Show what listens on TCP ports.
+#   port           all listening ports
+#   port 8080      who listens on 8080
+#   port 8080 -k   ... and kill it
+function port() {
+  if [[ -z "$1" ]]; then
+    lsof -nP -iTCP -sTCP:LISTEN
+    return
+  fi
+  local pids
+  pids=$(lsof -nP -iTCP:"$1" -sTCP:LISTEN -t)
+  if [[ -z "$pids" ]]; then
+    echo "Nothing listens on port $1" >&2
+    return 1
+  fi
+  lsof -nP -iTCP:"$1" -sTCP:LISTEN
+  if [[ "$2" == "-k" ]]; then
+    kill ${(f)pids} && echo "killed: ${(j: :)${(f)pids}}"
+  fi
+}
+
+# Clone a repo and cd into it.
+#   gclone owner/repo          GitHub via SSH
+#   gclone <any git url> [dir]
+function gclone() {
+  if [[ -z "$1" ]]; then
+    echo "Usage: gclone <owner/repo|url> [dir]" >&2
+    return 1
+  fi
+  local url="$1"
+  [[ "$url" =~ '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' ]] && url="git@github.com:${url}.git"
+  local dir="${2:-${${url:t}%.git}}"
+  git clone "$url" "$dir" && cd "$dir"
+}

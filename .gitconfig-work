@@ -1,6 +1,0 @@
-[user]
-  email = matthias@splieth.dev
-  name = Matthias Splieth
-  signingkey = 522987F3E29C015A3BF2E06FB6074CB87906E44A
-[commit]
-  gpgsign = true

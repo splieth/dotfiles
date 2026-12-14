@@ -1,0 +1,15 @@
+# (Neo)vim 4 the win
+export EDITOR='nvim';
+export VISUAL='nvim';
+
+# Lang
+export LANG='en_US.UTF-8';
+export LC_ALL='en_US.UTF-8';
+
+# eza ignores a symlinked theme.yml, so point it at the real directory in the
+# dotfiles repo (:A resolves the stow symlink)
+export EZA_CONFIG_DIR="${${:-$HOME/.config/eza/theme.yml}:A:h}"
+
+# Man pages with syntax highlighting
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+export MANROFFOPT="-c"
